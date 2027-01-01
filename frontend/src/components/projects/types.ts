@@ -25,6 +25,7 @@ export const TAG_COLORS: Record<TagType, string> = {
 }
 
 export interface Project {
+  problem?: string
   name: string
   description: string | ReactNode
   tags: TagType[]
