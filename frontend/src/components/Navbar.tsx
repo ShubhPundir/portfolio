@@ -7,7 +7,7 @@ const links = [
   ['/#services', 'Services'],
   ['/freelancing', 'Client work'],
   ['/allprojects', 'Projects'],
-  ['/writing', 'Writing'],
+  ['/writings', 'Writing'],
   ['/techstack', 'Tech stack']
 ]
 

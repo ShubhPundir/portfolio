@@ -92,7 +92,7 @@ const WritingFeatured = () => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Link
-            href="/writing"
+            href="/writings"
             className="inline-flex items-center gap-2 text-[#007bff] font-extrabold hover:text-[#0056b3] transition-colors text-base group"
           >
             <span>Read all published articles</span>

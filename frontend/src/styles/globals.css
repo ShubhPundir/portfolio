@@ -155,3 +155,11 @@ a, button, input { outline-offset: 4px; }
 .tool-item { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: .8rem; font-weight: 600; }
 .tool-item img { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
 .writing-thumbnail { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--paper); margin-bottom: 4px; }
+.writing-section + .writing-section { margin-top: 56px; }
+.section-heading { margin-bottom: 20px; }
+.section-heading h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -.045em; }
+.section-heading p, .research-card > p:not(.eyebrow) { color: var(--muted); line-height: 1.7; margin-top: 6px; }
+.writing-card h3, .research-card h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.35; }
+.research-card { max-width: 720px; border-top: 3px solid var(--accent); }
+.research-card h3 { margin-top: 12px; }
+.research-card .primary-action { margin-top: 18px; }
