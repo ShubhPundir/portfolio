@@ -42,18 +42,18 @@ const projects: FreelanceProject[] = [
   {
     id: 9,
     title: "Enterprise Conversational Infrastructure Migration",
-    clientName: "Colin E. Duffy",
+    clientName: "",
     clientPrefix: "Coli",
     blurClientName: false,
-    location: "Denmark",
+    location: "Abu Dhabi",
     date: "September 2024",
     duration: "2 months",
     techStack: ["RASA", "Cassandra", "BotPress", "NLU"],
     description: "Optimized NLP pipelines for a high-traffic support system. Successfully migrated messy legacy graph logic to a clean, production-ready RASA architecture designed for 10x scale.",
     impact: "45% reduction in compute costs. Dropped call center logs by 12% via improved intent classification (89% -> 96%). Saved 60+ engineer hours monthly.",
     highlights: ["45% Cost Reduction", "96% Intent Hit Rate", "60h/mo Saved"],
-    flag: "🇩🇰",
-    countryCode: "dk"
+    flag: "",
+    countryCode: "ae"
   },
   {
     id: 8,
