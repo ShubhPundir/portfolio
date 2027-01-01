@@ -1,9 +1,22 @@
-import Timeline from '../../components/ui/Timeline'
 import { Experience } from '@/components/projects/types'
 import ExperiencePoints from '@/components/ui/ExperiencePoints'
 
 const WorkExperience = () => {
   const experiences: Experience[] = [
+    {
+      title: "Technical Contractor",
+      company: "Funded Family One",
+      duration: "Jul 2026 - Present",
+      description: (
+        <ExperiencePoints
+          points={[
+            <>Perform functional and regression testing of website features and key trader journeys, documenting issues and verifying fixes.</>,
+            <>Maintain the WordPress website, including content updates, theme and plugin maintenance, and page quality checks.</>,
+            <>Review website changes across devices and browsers to support a consistent experience for traders.</>
+          ]}
+        />
+      )
+    },
     {
       title: "Freelancer",
       company: "Self Employed",
@@ -86,21 +99,18 @@ const WorkExperience = () => {
     }
   ]
 
-  return (
-    <section id="work-experience" className="py-16 px-5 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-[#333] mb-3">Work Experience</h2>
-          <p className="text-[#666] text-lg">Professional journey and key achievements</p>
-        </div>
-
-        <div className="relative">
-          <Timeline items={experiences} />
-        </div>
+  return <section id="work-experience" className="home-section featured-section">
+    <div className="portfolio-wrap">
+      <p className="eyebrow">Professional background</p>
+      <h2>Work experience</h2>
+      <div className="experience-list">
+        {experiences.map(exp => <article className="experience-card" key={exp.company}>
+          <div className="experience-heading"><div><h3>{exp.title}</h3><p>{exp.company}</p></div><span>{exp.duration}</span></div>
+          {exp.description}
+        </article>)}
       </div>
-    </section>
-  )
+    </div>
+  </section>
 }
 
 export default WorkExperience
-

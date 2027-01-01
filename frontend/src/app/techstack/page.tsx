@@ -1,5 +1,4 @@
 import Navbar from '@/components/Navbar'
-import TechStackCategory from '@/components/techstack/TechStackCategory'
 
 export default function TechStackPage() {
   const techStackData = [
@@ -7,6 +6,7 @@ export default function TechStackPage() {
       title: "Languages",
       icon: "💻",
       items: [
+        { name: "Rust", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" },
         { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
         { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
         { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
@@ -66,32 +66,21 @@ export default function TechStackPage() {
     }
   ]
 
-  return (
-    <>
-      <Navbar />
-      <section className="min-h-screen py-20 px-5 bg-gradient-to-b from-white to-[#f8f9fa]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-[#333] mb-4">Tech Stack</h1>
-            <p className="text-[#666] text-xl max-w-2xl mx-auto">
-              Technologies and tools I have worked with throughout my career
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {techStackData.map((category, index) => (
-              <TechStackCategory
-                key={index}
-                title={category.title}
-                icon={category.icon}
-                items={category.items}
-                variant={index === 0 ? 'highlighted' : 'default'}
-              />
-            ))}
-          </div>
+  return <>
+    <Navbar />
+    <main className="collection-page">
+      <div className="portfolio-wrap">
+        <header className="collection-header"><p className="eyebrow">Engineering toolkit</p><h1>Tech stack</h1><p>Languages, platforms and tools I use to build and operate products.</p></header>
+        <div className="collection-grid">
+          {techStackData.map(category => <article className="collection-card" key={category.title}>
+            <h2>{category.title}</h2>
+            <div className="tool-grid">{category.items.map(item => <div className="tool-item" key={item.name}>
+              <img src={item.logo} alt="" width={32} height={32} loading="lazy" />
+              <span>{item.name}</span>
+            </div>)}</div>
+          </article>)}
         </div>
-      </section>
-    </>
-  )
+      </div>
+    </main>
+  </>
 }
-

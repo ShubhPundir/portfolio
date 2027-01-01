@@ -1,11 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { blogPosts } from '@/data/blogData'
+import { writingPosts } from '@/data/writingData'
 
-const BlogFeatured = () => {
+const WritingFeatured = () => {
   // Highlight the RAG, AI Workflow, and PII posts as they represent high technical authority
-  const featuredPosts = blogPosts.slice(0, 3)
+  const featuredPosts = writingPosts.slice(0, 3)
 
   return (
     <section id="featured-blogs" className="py-20 px-5 bg-gray-50 border-t border-b border-gray-150 scroll-mt-20">
@@ -38,7 +38,7 @@ const BlogFeatured = () => {
               <div className="relative w-full h-48 overflow-hidden bg-gray-100 border-b border-gray-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={blog.thumbnail || '/portfolio/blogs/rag-microservice.jpg'}
+                  src={blog.thumbnail || '/portfolio/writing/rag-microservice.jpg'}
                   alt={blog.title}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
@@ -92,7 +92,7 @@ const BlogFeatured = () => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Link
-            href="/blogs"
+            href="/writings"
             className="inline-flex items-center gap-2 text-[#007bff] font-extrabold hover:text-[#0056b3] transition-colors text-base group"
           >
             <span>Read all published articles</span>
@@ -117,4 +117,4 @@ const BlogFeatured = () => {
   )
 }
 
-export default BlogFeatured
+export default WritingFeatured
