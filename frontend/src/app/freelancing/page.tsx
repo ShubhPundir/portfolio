@@ -9,6 +9,7 @@ import MultiSelectFilter from '@/components/ui/MultiSelectFilter'
 const projects: FreelanceProject[] = [
   {
     id: 11,
+    company: "Taleco",
     title: "Production RAG Infrastructure for Enterprise Document Intelligence",
     clientName: "Alice Ann",
     clientPrefix: "Alic",
@@ -25,6 +26,7 @@ const projects: FreelanceProject[] = [
   },
   {
     id: 10,
+    company: "Wiztel Communications",
     title: "Automated Customer Operations (CRM) Engine",
     clientName: "Martin L. Sørensen",
     clientPrefix: "Mart",
@@ -41,6 +43,7 @@ const projects: FreelanceProject[] = [
   },
   {
     id: 9,
+    company: "My CV creator",
     title: "Enterprise Conversational Infrastructure Migration",
     clientName: "",
     clientPrefix: "Coli",
@@ -73,6 +76,7 @@ const projects: FreelanceProject[] = [
   },
   {
     id: 7,
+    company: "Albatross Accounting",
     title: "Lean BI Infrastructure & CRM Data Engineering",
     clientName: "Mason Richards",
     clientPrefix: "Maso",

@@ -30,6 +30,7 @@ export interface TimelineItemProps {
 // For backward compatibility and specific type usage in pages
 export interface FreelanceProject {
   id: number
+  company?: string
   title: string
   clientName: string
   clientPrefix: string
@@ -102,7 +103,7 @@ const TimelineItem = (props: TimelineItemProps) => {
   } = props
 
   // Determine variant based on props
-  const isFreelance = !!clientName
+  const isFreelance = 'clientName' in props
 
   // For freelance cards the sidebar shows date; duration is shown inside the card
   const freelanceDuration = isFreelance ? duration : undefined
@@ -185,7 +186,9 @@ const TimelineItem = (props: TimelineItemProps) => {
               {isFreelance ? (
                 // Freelance Subheader
                 <>
-                  <span className="text-[#666]">Client:</span>
+                  {company && <span className="text-[#007bff] font-semibold">{company}</span>}
+                  {clientName && company && <span className="text-[#666]">•</span>}
+                  {clientName && <><span className="text-[#666]">Client:</span>
                   {blurClientName ? (
                     <BlurredClientName prefix={clientPrefix || clientName || ''} />
                   ) : (
@@ -193,6 +196,7 @@ const TimelineItem = (props: TimelineItemProps) => {
                       {clientName}
                     </span>
                   )}
+                  </>}
                   <span className="text-[#666]">•</span>
                   <span className="inline-flex items-center gap-1.5 text-[#666]">
                     <span className="text-lg">{flag}</span>
