@@ -108,7 +108,7 @@ const projects: ClientProject[] = [
   {
     id: 5,
     title: "Regional Sales Performance Analytics Cloud",
-    clientName: "Ishaan",
+    clientName: "Ishaan V. Nakshatraj",
     location: "India",
     date: "May 2023",
     duration: "4 months",
@@ -122,7 +122,7 @@ const projects: ClientProject[] = [
   {
     id: 4,
     title: "Transaction Log Analytics & Logstash Pipelines",
-    clientName: "Francis O.",
+    clientName: "Francis O. Khalifa",
     location: "UAE",
     date: "February 2023",
     duration: "3 months",
@@ -192,16 +192,35 @@ const narratives: Record<number, { problem: string; approach: string; outcome: s
   1: { problem: "QA teams spent too much time searching test logs for recurring failures.", approach: "Built a Kibana log analysis workspace with repeatable root cause reporting.", outcome: "Reduced troubleshooting time by 40% and automated analysis for 25% of recurring failures." }
 }
 
-const domains: Record<number, string> = {
-  12: 'Prop trading', 11: 'Financial automation', 10: 'Customer operations', 9: 'Interview technology',
-  8: 'E-commerce', 7: 'Accounting', 6: 'Financial research', 5: 'Sales analytics',
-  4: 'Ticketing', 3: 'Healthcare', 2: 'Real estate', 1: 'Quality assurance'
-}
+const domains = [
+  'Quality Assurance', 'Testing', 'Healthcare', 'Analytics', 'Financial Trading Systems',
+  'Accounting Integrations', 'Applied AI Solutions', 'Voice Conversational Systems',
+  'Financial Automation', 'Prop Trading'
+]
 
-const regionalTimeZones: Record<string, string> = {
-  dk: 'Europe/Copenhagen', ae: 'Asia/Dubai', ma: 'Africa/Casablanca',
-  gb: 'Europe/London', in: 'Asia/Kolkata', et: 'Africa/Addis_Ababa'
-}
+const timeRegions = [
+  { name: 'US Pacific (PST / PDT)', offsets: [-8, -7], label: 'GMT−8 / −7' },
+  { name: 'US Eastern (EST / EDT)', offsets: [-5, -4], label: 'GMT−5 / −4' },
+  { name: 'United Kingdom', offsets: [0, 1], label: 'GMT+0 / +1' },
+  { name: 'North Africa (Morocco)', offsets: [0, 1], label: 'GMT+0 / +1' },
+  { name: 'Central Europe (Denmark)', offsets: [1, 2], label: 'GMT+1 / +2' },
+  { name: 'East Africa', offsets: [3], label: 'GMT+3' },
+  { name: 'UAE', offsets: [4], label: 'GMT+4' },
+  { name: 'South Asia (India)', offsets: [5.5], label: 'GMT+5:30' }
+]
+
+const timezoneMarkers = [
+  { offset: -8, label: 'PST', position: 'top' },
+  { offset: -5, label: 'EST', position: 'bottom' },
+  { offset: 0, label: 'UK / Morocco', position: 'top' },
+  { offset: 1, label: 'Central Europe', position: 'bottom' },
+  { offset: 3, label: 'East Africa', position: 'top' },
+  { offset: 4, label: 'UAE', position: 'bottom' },
+  { offset: 5.5, label: 'South Asia', position: 'top' }
+]
+
+const scalePosition = (offset: number) => ((offset + 8) / 13.5) * 100
+const timeZoneCount = timezoneMarkers.length
 
 function countryFlag(code: string) {
   return code.toUpperCase().split('').map(letter =>
@@ -210,8 +229,7 @@ function countryFlag(code: string) {
 }
 
 const countries = Array.from(new Set(projects.map(project => project.countryCode).filter(Boolean)))
-const domainCount = new Set(Object.values(domains)).size
-const timeZoneCount = new Set(countries.map(code => regionalTimeZones[code]).filter(Boolean)).size
+const domainCount = domains.length
 
 export default function Freelancing() {
   const [query, setQuery] = useState('')
@@ -236,7 +254,7 @@ export default function Freelancing() {
               { value: projects.length, label: 'Client engagements', detail: 'One per portfolio entry' },
               { value: domainCount, label: 'Business domains', detail: 'Across industries' },
               { value: countries.length, label: 'Countries', detail: 'International reach' },
-              { value: timeZoneCount, label: 'Regional time zones', detail: 'Based on client locations' }
+              { value: timeZoneCount, label: 'GMT offsets', detail: 'Standard working hours' }
             ].map(metric => <div className="dashboard-metric" key={metric.label}>
               <strong>{metric.value}</strong><h2>{metric.label}</h2><p>{metric.detail}</p>
             </div>)}
@@ -244,15 +262,31 @@ export default function Freelancing() {
           <div className="dashboard-countries">
             {countries.map(code => <span key={code}>{countryFlag(code)} {new Intl.DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase())}</span>)}
           </div>
-          <details className="dashboard-details">
-            <summary>Explore domains and time zones</summary>
-            <div className="dashboard-countries">
-              {Array.from(new Set(Object.values(domains))).map(domain => <span key={domain}>{domain}</span>)}
+          <div className="dashboard-domains">
+            <h3>Business domains</h3>
+            <div className="dashboard-countries">{domains.map(domain => <span key={domain}>{domain}</span>)}</div>
+          </div>
+          <section className="timezone-panel" aria-labelledby="timezone-heading">
+            <h3 id="timezone-heading">Working time zones</h3>
+            <p>Standard GMT offsets across working regions.</p>
+            <div className="gmt-scroll">
+              <div className="gmt-timeline" aria-label="Working regions by GMT offset">
+                <div className="gmt-line" />
+                {timezoneMarkers.map(marker => <div
+                  className={`gmt-marker marker-${marker.position}`}
+                  key={marker.offset}
+                  style={{ left: scalePosition(marker.offset) + '%' }}
+                >
+                  <span className="gmt-point" />
+                  <span className="gmt-label">
+                    <strong>{marker.label}</strong>
+                    <small>GMT{marker.offset < 0 ? '−' + Math.abs(marker.offset) : '+' + (marker.offset === 5.5 ? '5:30' : marker.offset)}</small>
+                  </span>
+                </div>)}
+              </div>
             </div>
-            <div className="dashboard-countries">
-              {countries.map(code => <span key={code}>{countryFlag(code)} {regionalTimeZones[code]?.replaceAll('_', ' ')}</span>)}
-            </div>
-          </details>
+            <p className="gmt-note">Daylight saving and local rules can change these offsets seasonally.</p>
+          </section>
         </section>
         <div className="work-toolbar">
           <h2>Project portfolio <span>({visible.length})</span></h2>

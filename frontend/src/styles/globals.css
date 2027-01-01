@@ -163,3 +163,33 @@ a, button, input { outline-offset: 4px; }
 .research-card { max-width: 720px; border-top: 3px solid var(--accent); }
 .research-card h3 { margin-top: 12px; }
 .research-card .primary-action { margin-top: 18px; }
+.dashboard-domains, .timezone-panel { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+.dashboard-domains h3, .timezone-panel h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.03em; }
+.dashboard-domains .dashboard-countries { margin-top: 10px; }
+.timezone-panel > p { color: var(--muted); font-size: .85rem; margin: 5px 0 18px; }
+.timezone-scroll { overflow-x: auto; padding: 4px 5px 8px; }
+.timezone-chart { min-width: 570px; }
+.timezone-axis, .timezone-row { display: grid; grid-template-columns: 155px minmax(180px, 1fr) 105px; gap: 18px; align-items: center; }
+.timezone-axis { color: var(--muted); font-size: .7rem; font-weight: 600; margin-bottom: 10px; }
+.axis-track { height: 22px; position: relative; }
+.axis-track span { position: absolute; transform: translateX(-50%); }
+.timezone-row { min-height: 34px; border-top: 1px solid var(--line); font-size: .78rem; }
+.timezone-row > span { color: var(--muted); }
+.timezone-row strong { font-size: .72rem; color: var(--accent); font-weight: 600; }
+.timezone-track { position: relative; height: 26px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 14.2857%); }
+.timezone-track i { position: absolute; }
+.gmt-zero { top: 0; height: 100%; border-left: 1px dashed var(--accent); }
+.offset-range { height: 4px; top: 11px; background: #8bb5a6; }
+.offset-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); top: 8px; transform: translateX(-50%); }
+.gmt-scroll { overflow-x: auto; padding: 0 42px; }
+.gmt-timeline { min-width: 640px; height: 138px; position: relative; margin: 0 8px; }
+.gmt-line { position: absolute; top: 68px; left: 0; right: 0; height: 2px; background: #9eb9ad; }
+.gmt-marker { position: absolute; top: 69px; }
+.gmt-point { position: absolute; width: 12px; height: 12px; border: 2px solid white; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); transform: translate(-50%, -50%); }
+.gmt-label { position: absolute; left: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.35; }
+.marker-top .gmt-label { bottom: 13px; }
+.marker-bottom .gmt-label { top: 13px; }
+.gmt-label strong, .gmt-label small { display: block; }
+.gmt-label strong { font-size: .78rem; font-weight: 600; color: var(--ink); }
+.gmt-label small { font-size: .7rem; color: var(--accent); }
+.timezone-panel .gmt-note { margin: 0; font-size: .75rem; }
