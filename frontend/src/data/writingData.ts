@@ -1,6 +1,5 @@
-import { link } from "fs"
 
-export interface BlogPost {
+export interface WritingPost {
     id: number
     title: string
     excerpt: string
@@ -11,14 +10,14 @@ export interface BlogPost {
     tags: string[]
 }
 
-export const blogPosts: BlogPost[] = [
+export const writingPosts: WritingPost[] = [
     {
         id: 1,
         title: 'AI Workflow Generation for Administrative Orchestration',
         excerpt: 'Exploring how AI can automate and optimize administrative workflows through intelligent orchestration and generation.',
         date: 'January 2026',
         platform: 'Mudda Dashboard',
-        thumbnail: '/portfolio/blogs/Mudda-AI-Workflow-v1.png',
+        thumbnail: '/portfolio/writing/Mudda-AI-Workflow-v1.png',
         link: 'https://medium.com/@shb.pndr/building-agentic-workflows-for-administration-that-actually-run-v1-13473b4331a0',
         tags: ['AI', 'Workflow', 'Automation', 'Administration']
     },
@@ -28,7 +27,7 @@ export const blogPosts: BlogPost[] = [
         excerpt: 'A deep dive into common pitfalls and production challenges when deploying RAG (Retrieval Augmented Generation) microservices.',
         date: 'December 2025',
         platform: 'Medium',
-        thumbnail: '/portfolio/blogs/RAG.png',
+        thumbnail: '/portfolio/writing/RAG.png',
         link: 'https://medium.com/@shb.pndr/why-your-rag-microservice-fails-in-production-cb4c76719a30',
         tags: ['RAG', 'Microservices', 'Production', 'AI', 'LLM']
     },
@@ -38,7 +37,7 @@ export const blogPosts: BlogPost[] = [
         excerpt: 'A deep dive into common pitfalls and production challenges when deploying RAG (Retrieval Augmented Generation) microservices.',
         date: 'December 2025',
         platform: 'Medium',
-        thumbnail: '/portfolio/blogs/rag-microservice.jpg',
+        thumbnail: '/portfolio/writing/rag-microservice.jpg',
         link: 'https://medium.com/@shb.pndr/why-your-rag-microservice-still-returns-hallucinations-2a85138eada6',
         tags: ['RAG', 'Microservices', 'Production', 'AI', 'LLM']
     },
@@ -58,7 +57,7 @@ export const blogPosts: BlogPost[] = [
         excerpt: "An in-depth look at the mechanics behind URL shorteners, exploring how they function and their impact on web navigation.",
         date: "March 2023",
         platform: "Medium",
-        thumbnail: "/portfolio/blogs/url-shorteners.jpg",
+        thumbnail: "/portfolio/writing/url-shorteners.jpg",
         link: "https://medium.com/@shb.pndr/how-url-shorteners-work-part-1-50413f91229b",
         tags: ["URL Shorteners", "Web Development", "Networking"]
     }

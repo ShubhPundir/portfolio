@@ -9,6 +9,19 @@ type ClientProject = Omit<FreelanceProject, 'clientPrefix' | 'blurClientName'>
 
 const projects: ClientProject[] = [
   {
+    id: 12,
+    company: "Funded Family One",
+    title: "Technical contractor · Quality assurance and WordPress",
+    clientName: "",
+    location: "United States",
+    date: "Jul 2026 – Present",
+    techStack: ["WordPress", "Technical QA", "Web Operations"],
+    description: "Provide technical quality assurance and manage the WordPress website for a proprietary trading firm.",
+    impact: "Support reliable website journeys through functionality checks, content maintenance and coordination of fixes.",
+    flag: "🇺🇸",
+    countryCode: "us"
+  },
+  {
     id: 11,
     company: "Taleco",
     title: "Document intelligence and automated reporting",
@@ -165,6 +178,7 @@ const projects: ClientProject[] = [
 ]
 
 const narratives: Record<number, { problem: string; approach: string; outcome: string }> = {
+  12: { problem: "A proprietary trading firm needs a reliable, well maintained website for its users.", approach: "Perform functional and regression testing, document issues and verify fixes. Maintain WordPress content, themes and plugins, and review pages across browsers and devices.", outcome: "Support consistent website functionality and a smoother experience for traders." },
   11: { problem: "Financial reporting and reconciliation required substantial manual processing.", approach: "Developed AI workflows for bank reconciliation, document intelligence, tax preparation and accounts payable and receivable management.", outcome: "Automated structured P&L, balance sheet, cash flow and management reports, improving reporting accuracy and operational efficiency." },
   10: { problem: "E-commerce support teams handled repetitive inquiries and order status requests.", approach: "Built custom RAG powered voice agents that retrieve order information and answer customer inquiries in real time.", outcome: "Enabled conversational support for routine inquiries and order updates, reducing the need for manual handling." },
   9: { problem: "Mock interviews needed responsive media and realistic conversational timing.", approach: "Engineered core components for the interview platform, including the orchestration harness, live video and media streaming, and latency optimization.", outcome: "Delivered a responsive mock interview experience with continuous conversational media." },
@@ -179,7 +193,7 @@ const narratives: Record<number, { problem: string; approach: string; outcome: s
 }
 
 const domains: Record<number, string> = {
-  11: 'Financial automation', 10: 'Customer operations', 9: 'Interview technology',
+  12: 'Prop trading', 11: 'Financial automation', 10: 'Customer operations', 9: 'Interview technology',
   8: 'E-commerce', 7: 'Accounting', 6: 'Financial research', 5: 'Sales analytics',
   4: 'Ticketing', 3: 'Healthcare', 2: 'Real estate', 1: 'Quality assurance'
 }
@@ -195,7 +209,7 @@ function countryFlag(code: string) {
   ).join('')
 }
 
-const countries = Array.from(new Set(projects.map(project => project.countryCode)))
+const countries = Array.from(new Set(projects.map(project => project.countryCode).filter(Boolean)))
 const domainCount = new Set(Object.values(domains)).size
 const timeZoneCount = new Set(countries.map(code => regionalTimeZones[code]).filter(Boolean)).size
 
@@ -248,7 +262,7 @@ export default function Freelancing() {
           {visible.map(project => {
             const story = narratives[project.id]
             return <article className="work-card" key={project.id}>
-              <div className="work-meta"><span>{countryFlag(project.countryCode)} {project.location}</span><span>{project.date}</span></div>
+              <div className="work-meta"><span>{project.countryCode ? countryFlag(project.countryCode) : ""} {project.location}</span><span>{project.date}</span></div>
               <h3 className="company-heading">{project.company || project.clientName || "Client engagement"}</h3>
               <p className="project-subtitle">{project.title}</p>
               {project.clientName && project.company && <p className="client-line">Contact · {project.clientName}</p>}

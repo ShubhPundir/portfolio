@@ -36,7 +36,7 @@ export interface Experience {
   title: string
   company: string
   duration: string
-  icon: string | ReactNode
-  link: string
+  icon?: string | ReactNode
+  link?: string
   description: string | ReactNode
 }

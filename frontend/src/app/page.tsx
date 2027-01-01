@@ -2,6 +2,7 @@ import Hero from '@/app/_sections/Hero'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import Contact from '@/app/_sections/Contact'
+import WorkExperience from '@/app/_sections/WorkExperience'
 
 export default function Home() {
   return <>
@@ -35,6 +36,7 @@ export default function Home() {
           <Link className="secondary-action inline-block mt-6" href="/freelancing">View all client work →</Link>
         </div>
       </section>
+      <WorkExperience />
       <Contact />
     </main>
   </>
